@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骨商通 - 骨科经销商移动经营仪表盘</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">骨商通</h1>
+            <div class="header-subtitle">移动经营仪表盘</div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 首页：经营总览 -->
+        <section id="home" class="page active">
+            <div class="page-header">
+                <h2>经营总览</h2>
+                <p class="page-subtitle">3秒掌握全局</p>
+            </div>
+
+            <!-- 核心数据卡片 -->
+            <div class="data-cards">
+                <div class="data-card profit">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">本月利润</div>
+                        <div class="card-value">¥24.5万</div>
+                        <div class="card-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card health">
+                    <div class="card-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">库存健康分</div>
+                        <div class="card-value">72分</div>
+                        <div class="card-trend neutral">
+                            <span>中等健康</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card debt">
+                    <div class="card-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">待收欠款</div>
+                        <div class="card-value">¥58万</div>
+                        <div class="card-trend negative">
+                            <span>超警戒线</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 行动按钮 -->
+            <div class="action-buttons">
+                <button class="action-btn warning" onclick="showPage('alerts')">
+                    <i class="fas fa-bell"></i>
+                    <span>处理预警</span>
+                </button>
+                <button class="action-btn success" onclick="showPage('profit-helper')">
+                    <i class="fas fa-coins"></i>
+                    <span>库存优化</span>
+                </button>
+                <button class="action-btn info" onclick="showPage('customer-analysis')">
+                    <i class="fas fa-users"></i>
+                    <span>客户分析</span>
+                </button>
+            </div>
+
+            <!-- 趋势图 -->
+            <div class="trend-charts">
+                <div class="chart-container">
+                    <h3>利润趋势</h3>
+                    <div class="chart-placeholder">
+                        <canvas id="profitChart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>库存周转趋势</h3>
+                    <div class="chart-placeholder">
+                        <canvas id="inventoryChart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 赚钱助手模块 -->
+        <section id="profit-helper" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>赚钱助手</h2>
+            </div>
+
+            <div class="module-nav">
+                <button class="module-tab active" onclick="showSubPage('profit-opportunities')">赚钱机会</button>
+                <button class="module-tab" onclick="showSubPage('loss-prevention')">止损预警</button>
+                <button class="module-tab" onclick="showSubPage('purchase-optimization')">采购优化</button>
+            </div>
+
+            <!-- 库存赚钱机会 -->
+            <div id="profit-opportunities" class="sub-page active">
+                <div class="summary-card">
+                    <div class="summary-title">可变现库存</div>
+                    <div class="summary-value">¥126万</div>
+                    <div class="summary-subtitle">预计可增加利润8.3万</div>
+                </div>
+
+                <div class="opportunity-list">
+                    <div class="opportunity-item">
+                        <div class="opportunity-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="opportunity-content">
+                            <h4>跨区调拨</h4>
+                            <p>A市仓库10套脊柱钉棒在B市需求旺盛</p>
+                        </div>
+                        <button class="opportunity-action">立即查看</button>
+                    </div>
+
+                    <div class="opportunity-item">
+                        <div class="opportunity-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="opportunity-content">
+                            <h4>组合促销</h4>
+                            <p>将滞销的5套钢板与畅销螺钉捆绑</p>
+                        </div>
+                        <button class="opportunity-action">计算收益</button>
+                    </div>
+
+                    <div class="opportunity-item">
+                        <div class="opportunity-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <div class="opportunity-content">
+                            <h4>厂家退换</h4>
+                            <p>3套过期型号符合厂家换货政策</p>
+                        </div>
+                        <button class="opportunity-action">申请换货</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 止损预警 -->
+            <div id="loss-prevention" class="sub-page">
+                <div class="summary-card danger">
+                    <div class="summary-title">潜在亏损风险</div>
+                    <div class="summary-value">¥42万</div>
+                </div>
+
+                <div class="risk-list">
+                    <div class="risk-item high">
+                        <div class="risk-level">高风险</div>
+                        <div class="risk-content">
+                            <h4>临期产品</h4>
+                            <p>7套人工关节3个月内过期</p>
+                        </div>
+                        <button class="risk-action">生成促销方案</button>
+                    </div>
+
+                    <div class="risk-item medium">
+                        <div class="risk-level">中风险</div>
+                        <div class="risk-content">
+                            <h4>滞销积压</h4>
+                            <p>某型号钢板库存超18个月</p>
+                        </div>
+                        <button class="risk-action">联系厂家</button>
+                    </div>
+
+                    <div class="risk-item low">
+                        <div class="risk-level">低风险</div>
+                        <div class="risk-content">
+                            <h4>坏账风险</h4>
+                            <p>C医院欠款超6个月未付</p>
+                        </div>
+                        <button class="risk-action">催款策略</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 采购优化建议 -->
+            <div id="purchase-optimization" class="sub-page">
+                <div class="purchase-suggestions">
+                    <div class="suggestion-section">
+                        <h3>智能采购清单</h3>
+                        <div class="suggestion-item recommend">
+                            <i class="fas fa-plus-circle"></i>
+                            <div class="suggestion-content">
+                                <h4>建议采购</h4>
+                                <p>5套新型号髋关节（上月销量增长40%）</p>
+                            </div>
+                        </div>
+                        <div class="suggestion-item reduce">
+                            <i class="fas fa-minus-circle"></i>
+                            <div class="suggestion-content">
+                                <h4>减少采购</h4>
+                                <p>某品牌钢板（库存可支撑8个月销售）</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suggestion-section">
+                        <h3>成本对比</h3>
+                        <div class="cost-comparison">
+                            <div class="cost-alert">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>当前供应商价格比市场价高3%</span>
+                                <button class="cost-action">查看替代供应商</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 轻松管理模块 -->
+        <section id="management" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>轻松管理</h2>
+            </div>
+
+            <div class="module-nav">
+                <button class="module-tab active" onclick="showSubPage('reconciliation')">一键对账</button>
+                <button class="module-tab" onclick="showSubPage('team-metrics')">团队指标</button>
+                <button class="module-tab" onclick="showSubPage('customer-analysis')">客户分析</button>
+            </div>
+
+            <!-- 一键对账 -->
+            <div id="reconciliation" class="sub-page active">
+                <div class="reconciliation-sections">
+                    <div class="reconciliation-section">
+                        <h3>与厂家对账</h3>
+                        <div class="reconciliation-item">
+                            <div class="reconciliation-info">
+                                <span class="amount">¥78万</span>
+                                <span class="description">已入库未付款：3笔</span>
+                            </div>
+                            <div class="reconciliation-actions">
+                                <button class="btn-primary">确认付款</button>
+                                <button class="btn-secondary">申请延期</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reconciliation-section">
+                        <h3>与医院对账</h3>
+                        <div class="reconciliation-item">
+                            <div class="reconciliation-info">
+                                <span class="amount">¥58万</span>
+                                <span class="description">已供货未收款：5笔</span>
+                            </div>
+                            <div class="reconciliation-actions">
+                                <button class="btn-primary">发送催款提醒</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reconciliation-section">
+                        <h3>对账单生成</h3>
+                        <button class="generate-statement">
+                            <i class="fas fa-file-alt"></i>
+                            <span>一键生成月度对账单</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 团队关键指标 -->
+            <div id="team-metrics" class="sub-page">
+                <div class="team-performance">
+                    <h3>业务员业绩TOP3</h3>
+                    <div class="performance-list">
+                        <div class="performance-item">
+                            <div class="rank">1</div>
+                            <div class="employee-info">
+                                <span class="name">张经理</span>
+                                <span class="metrics">本月成交8单，回款率92%</span>
+                            </div>
+                        </div>
+                        <div class="performance-item">
+                            <div class="rank">2</div>
+                            <div class="employee-info">
+                                <span class="name">李经理</span>
+                                <span class="metrics">本月成交6单，回款率88%</span>
+                            </div>
+                        </div>
+                        <div class="performance-item">
+                            <div class="rank">3</div>
+                            <div class="employee-info">
+                                <span class="name">王经理</span>
+                                <span class="metrics">本月成交5单，回款率95%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="follow-up-tasks">
+                    <h3>待跟进事项</h3>
+                    <div class="task-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>李经理跟进的3家医院需老板协助</span>
+                        <button class="task-action">安排时间</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客户价值分析 -->
+            <div id="customer-analysis" class="sub-page">
+                <div class="customer-sections">
+                    <div class="customer-section">
+                        <h3>高价值客户</h3>
+                        <div class="customer-item alert">
+                            <div class="customer-info">
+                                <span class="hospital-name">XX医院</span>
+                                <span class="status">本月采购下降15%</span>
+                            </div>
+                            <button class="customer-action">查看原因</button>
+                        </div>
+                    </div>
+
+                    <div class="customer-section">
+                        <h3>潜力客户</h3>
+                        <div class="customer-item potential">
+                            <div class="customer-info">
+                                <span class="hospital-name">YY医院</span>
+                                <span class="status">近期询价3次</span>
+                            </div>
+                            <button class="customer-action">分配跟进</button>
+                        </div>
+                    </div>
+
+                    <div class="customer-section">
+                        <h3>流失风险</h3>
+                        <div class="customer-item risk">
+                            <div class="customer-info">
+                                <span class="hospital-name">ZZ医院</span>
+                                <span class="status">2个月未采购</span>
+                            </div>
+                            <button class="customer-action">查看历史</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 老板专属工具 -->
+        <section id="boss-tools" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>老板专属工具</h2>
+            </div>
+
+            <div class="tools-grid">
+                <div class="tool-card" onclick="showTool('health-diagnosis')">
+                    <div class="tool-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>库存健康诊断</h3>
+                    <p>1分钟出报告</p>
+                </div>
+
+                <div class="tool-card" onclick="showTool('calculator')">
+                    <div class="tool-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>随身计算器</h3>
+                    <p>场景化计算</p>
+                </div>
+
+                <div class="tool-card" onclick="showTool('industry-news')">
+                    <div class="tool-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>行业动态</h3>
+                    <p>影响赚钱的关键信息</p>
+                </div>
+            </div>
+
+            <!-- 库存健康诊断工具 -->
+            <div id="health-diagnosis" class="tool-detail" style="display: none;">
+                <h3>库存健康诊断</h3>
+                <div class="diagnosis-form">
+                    <div class="form-group">
+                        <label>总库存金额（万元）</label>
+                        <input type="number" id="totalInventory" placeholder="请输入总库存金额">
+                    </div>
+                    <div class="form-group">
+                        <label>滞销库存占比（%）</label>
+                        <input type="number" id="slowMovingRatio" placeholder="请输入滞销库存占比">
+                    </div>
+                    <div class="form-group">
+                        <label>库存周转率</label>
+                        <input type="number" id="turnoverRate" placeholder="请输入库存周转率">
+                    </div>
+                    <button class="diagnose-btn" onclick="generateDiagnosis()">生成诊断报告</button>
+                </div>
+                <div id="diagnosis-result" class="diagnosis-result" style="display: none;"></div>
+            </div>
+
+            <!-- 随身计算器工具 -->
+            <div id="calculator" class="tool-detail" style="display: none;">
+                <h3>随身计算器</h3>
+                <div class="calculator-tabs">
+                    <button class="calc-tab active" onclick="showCalculator('purchase')">采购决策</button>
+                    <button class="calc-tab" onclick="showCalculator('promotion')">促销定价</button>
+                </div>
+
+                <div id="purchase-calculator" class="calculator-form">
+                    <h4>采购决策计算器</h4>
+                    <div class="form-group">
+                        <label>采购数量</label>
+                        <input type="number" id="purchaseQuantity" placeholder="请输入采购数量">
+                    </div>
+                    <div class="form-group">
+                        <label>单价（元）</label>
+                        <input type="number" id="unitPrice" placeholder="请输入单价">
+                    </div>
+                    <div class="form-group">
+                        <label>厂家返利率（%）</label>
+                        <input type="number" id="rebateRate" placeholder="请输入返利率">
+                    </div>
+                    <button class="calculate-btn" onclick="calculatePurchase()">计算实际成本</button>
+                    <div id="purchase-result" class="calculation-result"></div>
+                </div>
+
+                <div id="promotion-calculator" class="calculator-form" style="display: none;">
+                    <h4>促销定价计算器</h4>
+                    <div class="form-group">
+                        <label>原价（元）</label>
+                        <input type="number" id="originalPrice" placeholder="请输入原价">
+                    </div>
+                    <div class="form-group">
+                        <label>折扣率（%）</label>
+                        <input type="number" id="discountRate" placeholder="请输入折扣率">
+                    </div>
+                    <div class="form-group">
+                        <label>成本（元）</label>
+                        <input type="number" id="cost" placeholder="请输入成本">
+                    </div>
+                    <button class="calculate-btn" onclick="calculatePromotion()">计算利润变化</button>
+                    <div id="promotion-result" class="calculation-result"></div>
+                </div>
+            </div>
+
+            <!-- 行业动态工具 -->
+            <div id="industry-news" class="tool-detail" style="display: none;">
+                <h3>行业动态速览</h3>
+                <div class="news-list">
+                    <div class="news-item">
+                        <div class="news-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="news-content">
+                            <h4>某省将新增5家骨科医院</h4>
+                            <p>预计明年Q2投入使用，将带来新的市场机会</p>
+                            <button class="news-action">查看所在区域</button>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="news-content">
+                            <h4>某厂家下月将上调人工关节价格</h4>
+                            <p>涨幅预计5-8%，建议提前备货</p>
+                            <button class="news-action">建议备货量</button>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="news-content">
+                            <h4>新型脊柱融合器械获批上市</h4>
+                            <p>技术领先，市场前景广阔</p>
+                            <button class="news-action">了解详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showPage('home')">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </button>
+        <button class="nav-item" onclick="showPage('profit-helper')">
+            <i class="fas fa-coins"></i>
+            <span>赚钱助手</span>
+        </button>
+        <button class="nav-item" onclick="showPage('management')">
+            <i class="fas fa-cogs"></i>
+            <span>轻松管理</span>
+        </button>
+        <button class="nav-item" onclick="showPage('boss-tools')">
+            <i class="fas fa-tools"></i>
+            <span>专属工具</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
