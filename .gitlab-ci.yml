@@ -3,9 +3,11 @@ stages:
 
 pages:
   stage: deploy
+  image: alpine:latest
   script:
     - mkdir -p public
-    - cp -r ./* public
+    - cp -r ./* public/ || true
+    - rm -rf public/.git* public/.gitlab-ci.yml public/deploy.bat || true
     - echo "Deployed at $(date -u '+%Y-%m-%d %H:%M:%S UTC')" > public/deploy_info.txt
   artifacts:
     paths:
