@@ -167,6 +167,137 @@ body {
     margin-bottom: 8px;
 }
 
+/* 压货管理模块样式 */
+.pressure-health-score {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+}
+
+.score-label {
+    font-size: 14pt;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.score-value {
+    font-size: 24pt;
+    font-weight: 600;
+    color: #FF9500;
+    margin-bottom: 10px;
+}
+
+.score-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.score-progress {
+    height: 100%;
+    background-color: #FF9500;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.score-status {
+    font-size: 14pt;
+    font-weight: 500;
+}
+
+.score-status.warning {
+    color: #FF9500;
+}
+
+.score-status.danger {
+    color: #FF3B30;
+}
+
+.score-status.healthy {
+    color: #34C759;
+}
+
+.pressure-metrics {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.metric-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+}
+
+.metric-icon {
+    font-size: 20px;
+}
+
+.metric-content {
+    flex: 1;
+}
+
+.metric-label {
+    font-size: 12pt;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.metric-value {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #1d1d1f;
+}
+
+.metric-value.warning {
+    color: #FF3B30;
+}
+
+/* 新的压货总金额卡片样式 */
+.total-amount-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+}
+
+.amount-icon {
+    font-size: 20px;
+}
+
+.amount-info {
+    flex: 1;
+}
+
+.amount-title {
+    font-size: 12pt;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.amount-number {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #1d1d1f;
+}
+
+.detail-buttons {
+    display: flex;
+    gap: 10px;
+}
+
 .detail-btn, .more-customers-btn, .export-btn {
     background-color: #007AFF;
     color: white;
@@ -178,6 +309,573 @@ body {
     cursor: pointer;
     width: 100%;
     transition: all 0.3s ease;
+}
+
+.detail-btn.secondary {
+    background-color: #f0f0f0;
+    color: #007AFF;
+    font-size: 14pt;
+    padding: 10px 16px;
+    flex: 1;
+}
+
+.detail-btn.secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* 压货健康分状态颜色 */
+.score-value.healthy, .score-progress.healthy {
+    color: #28a745;
+    background-color: #28a745;
+}
+
+.score-value.warning, .score-progress.warning {
+    color: #ffc107;
+    background-color: #ffc107;
+}
+
+.score-value.danger, .score-progress.danger {
+    color: #dc3545;
+    background-color: #dc3545;
+}
+
+.score-status.healthy {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.score-status.warning {
+    color: #ffc107;
+    font-weight: 600;
+}
+
+.score-status.danger {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* 压货汇总区域样式 */
+.pressure-summary {
+    margin: 20px 0;
+}
+
+.summary-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card h3 {
+    font-size: 18pt;
+    color: #001F3F;
+    margin-bottom: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-metrics {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.metric-item {
+    text-align: center;
+    flex: 1;
+}
+
+.metric-label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.metric-value.large {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* 风险等级标识 */
+.risk-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    display: inline-block;
+    min-width: 60px;
+}
+
+.risk-badge.danger {
+    background-color: #fee;
+    color: #dc3545;
+    border: 1px solid #fcc;
+}
+
+.risk-badge.warning {
+    background-color: #fff8e1;
+    color: #f57c00;
+    border: 1px solid #ffe0b2;
+}
+
+.risk-badge.safe {
+    background-color: #e8f5e8;
+    color: #28a745;
+    border: 1px solid #c8e6c9;
+}
+
+/* 类别表格区域 */
+.category-table-section {
+    margin: 20px 0;
+}
+
+.category-table-section h3 {
+    font-size: 18pt;
+    color: #001F3F;
+    margin-bottom: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 材料概览卡片 */
+.material-overview {
+    margin: 20px 0;
+}
+
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+    margin-bottom: 20px;
+}
+
+.overview-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.overview-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    background-color: #f8f9fa;
+}
+
+.overview-card h4 {
+    font-size: 18pt;
+    color: #001F3F;
+    font-weight: 500;
+    margin: 0;
+}
+
+.card-value {
+    font-size: 16pt;
+    color: #1d1d1f;
+    margin: 0;
+}
+
+.card-value.danger {
+    color: #dc3545;
+}
+
+.card-value.warning {
+    color: #f57c00;
+}
+
+.card-trend {
+    font-size: 14pt;
+    color: #86868b;
+    margin-top: 4px;
+}
+
+/* 材料操作按钮区域 */
+.material-actions {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16pt;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 140px;
+}
+
+.action-btn.primary {
+    background-color: #007AFF;
+    color: white;
+}
+
+.action-btn.primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn.secondary {
+    background-color: white;
+    color: #007AFF;
+    border: 1px solid #007AFF;
+}
+
+.action-btn.secondary:hover {
+    background-color: #007AFF;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn:not(.primary):not(.secondary) {
+    background-color: #f8f9fa;
+    color: #007bff;
+    border: 1px solid #dee2e6;
+}
+
+.action-btn:not(.primary):not(.secondary):hover {
+    background-color: #e9ecef;
+}
+
+/* 材料表格区域 */
+.material-table-section {
+    margin: 20px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-header h3 {
+    font-size: 18pt;
+    color: #001F3F;
+    margin: 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-select {
+    padding: 12px 16px;
+    border: 1px solid #d3d3d3;
+    border-radius: 12px;
+    font-size: 16pt;
+    background-color: white;
+    color: #1d1d1f;
+}
+
+.search-input {
+    padding: 12px 16px;
+    border: 1px solid #d3d3d3;
+    border-radius: 12px;
+    font-size: 16pt;
+    width: 200px;
+    background-color: white;
+    color: #1d1d1f;
+}
+
+.search-input:focus, .filter-select:focus {
+    outline: none;
+    border-color: #007AFF;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+/* 趋势分析区域 */
+.trend-analysis {
+    margin: 30px 0;
+}
+
+.trend-analysis h3 {
+    font-size: 18pt;
+    color: #001F3F;
+    margin-bottom: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trend-chart {
+    background-color: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chart-placeholder {
+    text-align: center;
+    color: #666;
+    padding: 40px 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+}
+
+.chart-placeholder p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* 表格行点击效果 */
+.detail-table tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.detail-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* 新的标签样式 */
+.score-label-new {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff9500;
+    margin-bottom: 10px;
+}
+
+/* 现代化进度条样式 */
+.score-bar-modern {
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(90deg, #d4a574 0%, #8b6f47 100%);
+    border-radius: 25px;
+    margin: 10px 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-progress-modern {
+    height: 100%;
+    background: #ff9500;
+    border-radius: 25px;
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.score-progress-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(255, 255, 255, 0.3) 25%, 
+        transparent 25%, 
+        transparent 50%, 
+        rgba(255, 255, 255, 0.3) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        transparent 75%, 
+        transparent);
+    background-size: 20px 20px;
+    animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 20px 0;
+    }
+}
+
+/* 三级页面样式 */
+#detail-page {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+
+}
+
+#detail-page .back-icon {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+
+/* 详情表格样式 */
+.detail-table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.detail-table thead {
+    background-color: #f8f9fa;
+}
+
+.detail-table th {
+    padding: 15px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #e0e0e0;
+    white-space: nowrap;
+}
+
+.detail-table td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.detail-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* 产品名称列样式 */
+.product-name {
+    max-width: 200px;
+    font-weight: 500;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* 压货状态标签样式 */
+.status-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 60px;
+}
+
+.status-normal {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.status-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* 数值高亮样式 */
+.highlight-value {
+    font-weight: 600;
+    color: #007AFF;
+}
+
+.warning-value {
+    font-weight: 600;
+    color: #ff9500;
+}
+
+.danger-value {
+    font-weight: 600;
+    color: #ff3b30;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .summary-metrics {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .overview-cards {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    
+    .material-actions {
+        flex-direction: column;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .search-input {
+        width: 150px;
+    }
+    
+    /* 三级页面响应式 */
+    #detail-page {
+        padding: 15px;
+    }
+    
+    .detail-table-container {
+        overflow-x: auto;
+    }
+    
+    .detail-table {
+        min-width: 800px;
+    }
+    
+    .detail-table th,
+    .detail-table td {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+    
+    #detail-page-title {
+        font-size: 20px;
+        margin-left: 15px;
+    }
 }
 
 .detail-btn:hover, .more-customers-btn:hover, .export-btn:hover {
@@ -562,4 +1260,182 @@ body {
     font-size: 48px;
     margin-bottom: 15px;
     opacity: 0.5;
+}
+
+/* 新标签样式 */
+.new-tag {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+    box-shadow: 0 2px 4px rgba(255, 107, 107, 0.3);
+}
+
+/* 标签页容器样式 */
+.tab-container {
+    background-color: white;
+    border-radius: 16px;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* 标签栏样式 - iOS原生风格 */
+.tab-bar {
+    display: flex;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    margin: 8px;
+    padding: 4px;
+    gap: 2px;
+}
+
+/* 标签按钮样式 */
+.tab-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* 激活状态的标签 */
+.tab-btn.active {
+    background-color: #007AFF;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+/* 标签按钮悬停效果 */
+.tab-btn:hover:not(.active) {
+    background-color: rgba(0, 122, 255, 0.1);
+    color: #007AFF;
+}
+
+/* 图表区域样式 */
+.chart-section {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chart-section h3 {
+    font-size: 18px;
+    color: #001F3F;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 健康图表容器 */
+.health-chart {
+    min-height: 400px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+/* 柱状图项目 */
+.chart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chart-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 品牌名称标签 */
+.brand-label {
+    min-width: 80px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+/* 柱状图条 */
+.health-bar {
+    flex: 1;
+    height: 30px;
+    border-radius: 15px;
+    position: relative;
+    background-color: #f0f0f0;
+    margin-right: 15px;
+    overflow: hidden;
+}
+
+/* 健康分进度条 */
+.health-progress {
+    height: 100%;
+    border-radius: 15px;
+    transition: width 0.8s ease;
+    position: relative;
+}
+
+/* 健康状态颜色 */
+.health-progress.healthy {
+    background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+.health-progress.warning {
+    background: linear-gradient(90deg, #ffc107, #fd7e14);
+}
+
+.health-progress.danger {
+    background: linear-gradient(90deg, #dc3545, #e74c3c);
+}
+
+/* 健康分数值 */
+.health-score {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-weight: 600;
+    font-size: 12px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 数据标注 */
+.chart-data {
+    min-width: 120px;
+    text-align: right;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.chart-data .main-value {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.chart-data .sub-value {
+    color: #999;
+    margin-top: 2px;
 }

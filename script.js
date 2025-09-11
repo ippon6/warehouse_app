@@ -5,6 +5,14 @@ let currentPage = 'inventory';
 // 页面初始化
 document.addEventListener('DOMContentLoaded', function() {
     initializeApp();
+    
+    // 初始化健康图表
+    if (document.getElementById('health-chart')) {
+        initHealthChart();
+    }
+    
+    // 加载模拟数据
+    loadMockData();
 });
 
 function initializeApp() {
@@ -19,6 +27,9 @@ function initializeApp() {
     
     // 初始化搜索功能
     initSearch();
+    
+    // 初始化压货管理显示
+    updatePressureDisplay();
     
     // 显示默认页面
     showPage('inventory-page');
@@ -334,6 +345,237 @@ function showDeadStockDetail() {
 function showLowStockDetail() {
     pageHistory.push(currentPage + '-page');
     showPage('low-stock-detail');
+}
+
+// 压货管理详情页面
+function showPressureDetail(type) {
+    // 根据类型显示不同的压货详情
+    if (type === 'overdue') {
+        // 显示分类压货明细页面
+        showPressureCategoryDetail();
+    } else if (type === 'warehouse') {
+        // 显示高风险仓库详情
+        console.log('显示高风险仓库详情');
+        // 这里可以扩展为显示具体的高风险仓库页面
+        alert('高风险仓库详情功能开发中...');
+    }
+}
+
+// 显示分类压货明细页面
+function showPressureCategoryDetail() {
+    showPage('pressure-category-detail');
+    pageHistory.push(currentPage + '-page');
+}
+
+// 显示单耗材压货详情页面
+function showMaterialDetail(categoryName) {
+    // 更新页面标题
+    const titleElement = document.getElementById('material-detail-title');
+    if (titleElement) {
+        titleElement.textContent = categoryName + ' - 压货详情';
+    }
+    
+    // 根据类别更新数据
+    updateMaterialDetailData(categoryName);
+    
+    // 显示页面
+    showPage('material-pressure-detail');
+    pageHistory.push(currentPage + '-page');
+}
+
+// 更新单耗材详情页面数据
+function updateMaterialDetailData(categoryName) {
+    // 模拟不同类别的数据
+    const categoryData = {
+        '医用敷料': {
+            total: '¥85万',
+            cycle: '42天',
+            count: '24个',
+            risk: '高风险',
+            trend: '+12.5%',
+            cycleTrend: '+5天',
+            countTrend: '+3个'
+        },
+        '手术器械': {
+            total: '¥68万',
+            cycle: '38天',
+            count: '18个',
+            risk: '高风险',
+            trend: '+8.2%',
+            cycleTrend: '+3天',
+            countTrend: '+2个'
+        },
+        '检验试剂': {
+            total: '¥52万',
+            cycle: '35天',
+            count: '15个',
+            risk: '中风险',
+            trend: '+5.8%',
+            cycleTrend: '+2天',
+            countTrend: '+1个'
+        },
+        '输液器材': {
+            total: '¥38万',
+            cycle: '28天',
+            count: '12个',
+            risk: '中风险',
+            trend: '+3.2%',
+            cycleTrend: '+1天',
+            countTrend: '0个'
+        },
+        '防护用品': {
+            total: '¥25万',
+            cycle: '25天',
+            count: '10个',
+            risk: '低风险',
+            trend: '-2.1%',
+            cycleTrend: '-1天',
+            countTrend: '-1个'
+        },
+        '康复器械': {
+            total: '¥12万',
+            cycle: '22天',
+            count: '8个',
+            risk: '低风险',
+            trend: '-5.3%',
+            cycleTrend: '-2天',
+            countTrend: '-2个'
+        }
+    };
+    
+    const data = categoryData[categoryName] || categoryData['医用敷料'];
+    
+    // 更新概览卡片数据
+    const categoryTotal = document.getElementById('category-total');
+    if (categoryTotal) {
+        categoryTotal.textContent = data.total;
+        categoryTotal.className = 'card-value ' + (data.risk === '高风险' ? 'danger' : data.risk === '中风险' ? 'warning' : '');
+    }
+    
+    const categoryCycle = document.getElementById('category-cycle');
+    if (categoryCycle) {
+        categoryCycle.textContent = data.cycle;
+        categoryCycle.className = 'card-value ' + (data.risk === '高风险' ? 'danger' : data.risk === '中风险' ? 'warning' : '');
+    }
+    
+    const productCount = document.getElementById('product-count');
+    if (productCount) {
+        productCount.textContent = data.count;
+    }
+    
+    const riskLevel = document.getElementById('risk-level');
+    if (riskLevel) {
+        riskLevel.textContent = data.risk;
+        riskLevel.className = 'card-value ' + (data.risk === '高风险' ? 'danger' : data.risk === '中风险' ? 'warning' : '');
+    }
+    
+    // 更新趋势数据
+    const trendElements = document.querySelectorAll('.card-trend');
+    if (trendElements.length >= 4) {
+        trendElements[0].textContent = '较上月 ' + data.trend;
+        trendElements[1].textContent = '较上月 ' + data.cycleTrend;
+        trendElements[2].textContent = '较上月 ' + data.countTrend;
+        trendElements[3].textContent = '需重点关注';
+    }
+}
+
+// 压货健康分计算函数
+function calculatePressureHealthScore() {
+    // 模拟压货数据
+    const pressureData = {
+        totalInventoryValue: 1000000, // 总库存金额
+        overdueInventoryValue: 280000, // 超期压货金额
+        averagePressureDays: 35, // 平均压货周期
+        overdueProducts: 12, // 超期产品数量
+        highRiskWarehouses: 2 // 高风险仓库数量
+    };
+    
+    // 计算超期压货金额占比
+    const overdueRatio = (pressureData.overdueInventoryValue / pressureData.totalInventoryValue) * 100;
+    
+    // 基于多个因素计算健康分
+    let healthScore = 100;
+    
+    // 超期占比影响（占比越高，扣分越多）
+    if (overdueRatio > 30) {
+        healthScore -= 40;
+    } else if (overdueRatio > 20) {
+        healthScore -= 25;
+    } else if (overdueRatio > 10) {
+        healthScore -= 15;
+    }
+    
+    // 平均压货周期影响（周期越长，扣分越多）
+    if (pressureData.averagePressureDays > 45) {
+        healthScore -= 20;
+    } else if (pressureData.averagePressureDays > 30) {
+        healthScore -= 13;
+    } else if (pressureData.averagePressureDays > 20) {
+        healthScore -= 8;
+    }
+    
+    // 确保分数在0-100范围内
+    healthScore = Math.max(0, Math.min(100, healthScore));
+    
+    return {
+        score: healthScore,
+        overdueRatio: Math.round(overdueRatio),
+        averageDays: pressureData.averagePressureDays,
+        overdueProducts: pressureData.overdueProducts,
+        highRiskWarehouses: pressureData.highRiskWarehouses,
+        status: healthScore >= 70 ? 'healthy' : healthScore >= 40 ? 'warning' : 'danger'
+    };
+}
+
+// 更新压货管理显示数据
+function updatePressureDisplay() {
+    const pressureData = calculatePressureHealthScore();
+    
+    // 更新健康分显示
+    const scoreValue = document.querySelector('.score-value');
+    if (scoreValue) {
+        scoreValue.textContent = pressureData.score + '分';
+        scoreValue.className = 'score-value ' + pressureData.status;
+    }
+    
+    // 更新进度条
+    const scoreProgress = document.querySelector('.score-progress');
+    if (scoreProgress) {
+        scoreProgress.style.width = pressureData.score + '%';
+        scoreProgress.className = 'score-progress ' + pressureData.status;
+    }
+    
+    // 更新状态标签
+    const scoreStatus = document.querySelector('.score-status');
+    if (scoreStatus) {
+        const statusText = pressureData.status === 'healthy' ? '健康' : 
+                          pressureData.status === 'warning' ? '预警' : '危险';
+        scoreStatus.textContent = statusText;
+        scoreStatus.className = 'score-status ' + pressureData.status;
+    }
+    
+    // 更新超期压货金额占比
+    const overdueRatioElement = document.querySelector('.metric-value.warning');
+    if (overdueRatioElement) {
+        overdueRatioElement.textContent = pressureData.overdueRatio + '%';
+    }
+    
+    // 更新平均压货周期
+    const averageDaysElement = document.querySelector('.metric-value:not(.warning)');
+    if (averageDaysElement) {
+        averageDaysElement.textContent = pressureData.averageDays + '天';
+    }
+    
+    // 更新按钮文本
+    const overdueButton = document.querySelector('button[onclick="showPressureDetail(\'overdue\')"]');
+    if (overdueButton) {
+        overdueButton.textContent = `超期产品（${pressureData.overdueProducts}件）`;
+    }
+    
+    const warehouseButton = document.querySelector('button[onclick="showPressureDetail(\'warehouse\')"]');
+    if (warehouseButton) {
+        warehouseButton.textContent = `高风险仓库（${pressureData.highRiskWarehouses}个）`;
+    }
 }
 
 // 显示客户列表
@@ -666,6 +908,161 @@ function exportExcel() {
     alert('Excel文件导出功能已触发！\n\n在实际应用中，这里会生成并下载Excel文件。');
 }
 
+// 获取健康数据
+function getHealthData(type) {
+    switch(type) {
+        case 'brand':
+             return {
+                 '迈瑞': { score: 68, color: '#FF9800' },
+                 '强生': { score: 85, color: '#4CAF50' },
+                 '美敦力': { score: 45, color: '#F44336' },
+                 '大博': { score: 72, color: '#4CAF50' },
+                 '威高': { score: 38, color: '#F44336' },
+                 'GE医疗': { score: 76, color: '#4CAF50' }
+             };
+        case 'material-type':
+             return {
+                 '创伤': { score: 60, color: '#FF9800' },
+                 '脊柱': { score: 55, color: '#FF9800' },
+                 '关节': { score: 75, color: '#4CAF50' },
+                 '运动医学': { score: 80, color: '#4CAF50' }
+             };
+        case 'warehouse':
+            return {
+                '中心仓库': { score: 65, color: '#FF9800' },
+                '东区仓库': { score: 78, color: '#4CAF50' },
+                '西区仓库': { score: 52, color: '#FF9800' },
+                '南区仓库': { score: 35, color: '#F44336' }
+            };
+        case 'supplier':
+            return {
+                '供应商A': { score: 75, color: '#4CAF50' },
+                '供应商B': { score: 62, color: '#FF9800' },
+                '供应商C': { score: 48, color: '#F44336' },
+                '供应商D': { score: 85, color: '#4CAF50' },
+                '供应商E': { score: 38, color: '#F44336' }
+            };
+        default:
+            return {};
+    }
+}
+
+// 标签页切换功能
+function switchTab(tabType) {
+    // 移除所有标签的激活状态
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // 激活当前标签
+    document.querySelector(`[data-tab="${tabType}"]`).classList.add('active');
+    
+    // 更新图表标题
+    const titles = {
+        'brand': '品牌压货健康对比',
+        'material-type': '耗材类型压货健康对比',
+        'warehouse': '仓库压货健康对比',
+
+        'supplier': '供应商压货健康对比'
+    };
+    
+    document.getElementById('chart-title').textContent = titles[tabType];
+    
+    // 渲染对应的图表数据
+    renderHealthChart(tabType);
+}
+
+// 渲染健康图表
+function renderHealthChart(tabType) {
+    const chartContainer = document.getElementById('health-chart');
+    
+    // 模拟不同标签页的数据
+    const chartData = {
+        'brand': [
+             { name: '迈瑞', score: 68, days: 38, status: 'warning' },
+             { name: '强生', score: 85, days: 22, status: 'healthy' },
+             { name: '美敦力', score: 45, days: 55, status: 'danger' },
+             { name: '大博', score: 72, days: 35, status: 'healthy' },
+             { name: '威高', score: 38, days: 62, status: 'danger' },
+             { name: 'GE医疗', score: 76, days: 32, status: 'healthy' }
+         ],
+        'material-type': [
+             { name: '创伤', score: 60, days: 40, status: 'warning' },
+             { name: '脊柱', score: 55, days: 48, status: 'warning' },
+             { name: '关节', score: 75, days: 25, status: 'healthy' },
+             { name: '运动医学', score: 80, days: 20, status: 'healthy' }
+         ],
+        'warehouse': [
+            { name: '中心仓库', score: 65, days: 40, status: 'warning' },
+            { name: '东区仓库', score: 78, days: 28, status: 'healthy' },
+            { name: '西区仓库', score: 52, days: 48, status: 'warning' },
+            { name: '南区仓库', score: 35, days: 62, status: 'danger' }
+        ],
+
+        'supplier': [
+            { name: '供应商A', score: 75, days: 30, status: 'healthy' },
+            { name: '供应商B', score: 62, days: 42, status: 'warning' },
+            { name: '供应商C', score: 48, days: 55, status: 'danger' },
+            { name: '供应商D', score: 85, days: 25, status: 'healthy' },
+            { name: '供应商E', score: 38, days: 68, status: 'danger' }
+        ]
+    };
+    
+    const data = chartData[tabType] || chartData['brand'];
+    
+    // 清空容器
+    chartContainer.innerHTML = '';
+    
+    // 生成图表项目
+    data.forEach((item, index) => {
+        const chartItem = document.createElement('div');
+        chartItem.className = 'chart-item';
+        chartItem.onclick = () => showBrandDetail(item.name);
+        
+        chartItem.innerHTML = `
+            <div class="brand-label">${item.name}</div>
+            <div class="health-bar">
+                <div class="health-progress ${item.status}" style="width: ${item.score}%">
+                    <span class="health-score">${item.score}</span>
+                </div>
+            </div>
+            <div class="chart-data">
+                <div class="main-value">健康分 ${item.score}</div>
+                <div class="sub-value">平均压货 ${item.days}天</div>
+            </div>
+        `;
+        
+        chartContainer.appendChild(chartItem);
+        
+        // 添加动画延迟
+        setTimeout(() => {
+            chartItem.style.opacity = '1';
+            chartItem.style.transform = 'translateX(0)';
+        }, index * 100);
+    });
+}
+
+// 显示品牌详情（跳转到三级页面）
+function showBrandDetail(brandName) {
+    showBrandDetailPage(brandName);
+}
+
+// 初始化图表
+function initHealthChart() {
+    // 页面加载时默认显示品牌数据
+    renderHealthChart('brand');
+    
+    // 添加图表项目的初始样式
+    const style = document.createElement('style');
+    style.textContent = `
+        .chart-item {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+    `;
+    document.head.appendChild(style);
+}
+
 // 模拟数据加载
 function loadMockData() {
     // 这里可以添加从API获取数据的逻辑
@@ -695,3 +1092,234 @@ document.addEventListener('visibilitychange', function() {
         loadMockData();
     }
 });
+
+// 三级页面：单耗材压货详情数据
+const detailData = {
+    '迈瑞': [
+        {
+            productName: '锁定型金属接骨板 胫骨远端内侧低切迹锁定板',
+            brand: '迈瑞',
+            category: '骨科植入物',
+            warehouse: '医尔灵仓库',
+            currentStock: 5,
+            pressureDays: 45,
+            reasonableThreshold: 30,
+            monthlyConsumption: 2
+        },
+        {
+            productName: '心电监护仪电极片',
+            brand: '迈瑞',
+            category: '监护设备耗材',
+            warehouse: '中心仓库',
+            currentStock: 120,
+            pressureDays: 25,
+            reasonableThreshold: 30,
+            monthlyConsumption: 50
+        },
+        {
+            productName: '一次性使用输液器',
+            brand: '迈瑞',
+            category: '输液器材',
+            warehouse: '东区仓库',
+            currentStock: 200,
+            pressureDays: 60,
+            reasonableThreshold: 45,
+            monthlyConsumption: 80
+        },
+        {
+            productName: '超声探头保护套',
+            brand: '迈瑞',
+            category: '超声设备耗材',
+            warehouse: '西区仓库',
+            currentStock: 35,
+            pressureDays: 38,
+            reasonableThreshold: 30,
+            monthlyConsumption: 15
+        },
+        {
+            productName: '血氧传感器',
+            brand: '迈瑞',
+            category: '监护设备耗材',
+            warehouse: '南区仓库',
+            currentStock: 8,
+            pressureDays: 52,
+            reasonableThreshold: 35,
+            monthlyConsumption: 3
+        }
+    ],
+    '强生': [
+        {
+            productName: '关节镜手术器械',
+            brand: '强生',
+            category: '运动医学',
+            warehouse: '中心仓库',
+            currentStock: 150,
+            pressureDays: 28,
+            reasonableThreshold: 30,
+            monthlyConsumption: 60
+        },
+        {
+            productName: '膝关节假体',
+            brand: '强生',
+            category: '关节',
+            warehouse: '医尔灵仓库',
+            currentStock: 300,
+            pressureDays: 42,
+            reasonableThreshold: 35,
+            monthlyConsumption: 120
+        },
+        {
+            productName: '创伤钢板螺钉',
+            brand: '强生',
+            category: '创伤',
+            warehouse: '东区仓库',
+            currentStock: 80,
+            pressureDays: 55,
+            reasonableThreshold: 40,
+            monthlyConsumption: 25
+        }
+    ],
+    '美敦力': [
+        {
+            productName: '脊柱内固定系统',
+            brand: '美敦力',
+            category: '脊柱',
+            warehouse: '中心仓库',
+            currentStock: 12,
+            pressureDays: 65,
+            reasonableThreshold: 45,
+            monthlyConsumption: 4
+        },
+        {
+            productName: '运动损伤修复材料',
+            brand: '美敦力',
+            category: '运动医学',
+            warehouse: '西区仓库',
+            currentStock: 45,
+            pressureDays: 35,
+            reasonableThreshold: 30,
+            monthlyConsumption: 18
+        }
+    ],
+    '大博': [
+        {
+            productName: '钛合金接骨板',
+            brand: '大博',
+            category: '创伤',
+            warehouse: '中心仓库',
+            currentStock: 25,
+            pressureDays: 48,
+            reasonableThreshold: 35,
+            monthlyConsumption: 8
+        },
+        {
+            productName: '脊柱融合器',
+            brand: '大博',
+            category: '脊柱',
+            warehouse: '南区仓库',
+            currentStock: 100,
+            pressureDays: 22,
+            reasonableThreshold: 25,
+            monthlyConsumption: 40
+        }
+    ],
+    '威高': [
+        {
+            productName: '人工关节假体',
+            brand: '威高',
+            category: '关节',
+            warehouse: '中心仓库',
+            currentStock: 200,
+            pressureDays: 58,
+            reasonableThreshold: 40,
+            monthlyConsumption: 75
+        }
+    ],
+    'GE医疗': [
+        {
+            productName: '运动康复器械',
+            brand: 'GE医疗',
+            category: '运动医学',
+            warehouse: '东区仓库',
+            currentStock: 60,
+            pressureDays: 33,
+            reasonableThreshold: 30,
+            monthlyConsumption: 20
+        }
+    ]
+};
+
+// 计算压货状态
+function calculatePressureStatus(pressureDays, threshold) {
+    if (pressureDays <= threshold) {
+        return { status: 'normal', text: '正常', class: 'status-normal' };
+    } else if (pressureDays <= threshold * 1.5) {
+        return { status: 'warning', text: '预警', class: 'status-warning' };
+    } else {
+        return { status: 'danger', text: '超期', class: 'status-danger' };
+    }
+}
+
+// 计算预计消耗完毕日期
+function calculateConsumptionDate(currentStock, monthlyConsumption) {
+    if (monthlyConsumption === 0) {
+        return '无法计算';
+    }
+    
+    const monthsToConsume = currentStock / monthlyConsumption;
+    const today = new Date();
+    const consumptionDate = new Date(today.getTime() + (monthsToConsume * 30 * 24 * 60 * 60 * 1000));
+    
+    return consumptionDate.toLocaleDateString('zh-CN', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    });
+}
+
+// 显示三级页面详情
+function showBrandDetailPage(brandName) {
+    // 隐藏分类页面，显示详情页面
+    document.getElementById('pressure-category-detail').style.display = 'none';
+    document.getElementById('detail-page').style.display = 'block';
+    
+    // 更新页面标题
+    document.getElementById('detail-page-title').textContent = `${brandName} - 单耗材压货详情`;
+    
+    // 渲染详情表格
+    renderDetailTable(brandName);
+}
+
+// 渲染详情表格
+function renderDetailTable(brandName) {
+    const tableBody = document.getElementById('detail-table-body');
+    const data = detailData[brandName] || [];
+    
+    tableBody.innerHTML = '';
+    
+    data.forEach(item => {
+        const status = calculatePressureStatus(item.pressureDays, item.reasonableThreshold);
+        const consumptionDate = calculateConsumptionDate(item.currentStock, item.monthlyConsumption);
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="product-name">${item.productName}</td>
+            <td>${item.brand}</td>
+            <td>${item.category}</td>
+            <td>${item.warehouse}</td>
+            <td class="highlight-value">${item.currentStock}件</td>
+            <td class="${status.status === 'danger' ? 'danger-value' : status.status === 'warning' ? 'warning-value' : 'highlight-value'}">${item.pressureDays}天</td>
+            <td>${item.reasonableThreshold}天</td>
+            <td><span class="status-tag ${status.class}">${status.text}</span></td>
+            <td>${consumptionDate}</td>
+        `;
+        
+        tableBody.appendChild(row);
+    });
+}
+
+// 返回分类页面
+function goBackToCategory() {
+    document.getElementById('detail-page').style.display = 'none';
+    document.getElementById('pressure-category-detail').style.display = 'block';
+}

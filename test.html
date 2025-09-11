@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-item { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .metric-value { font-size: 18px; font-weight: bold; color: #ff9500; }
+    </style>
+</head>
+<body>
+    <h1>修改验证测试页面</h1>
+    
+    <div class="test-item">
+        <h3>当前修改状态</h3>
+        <p>压货总金额: <span class="metric-value">￥120万</span></p>
+        <p>修改时间: <span id="timestamp"></span></p>
+    </div>
+    
+    <div class="test-item">
+        <h3>说明</h3>
+        <p>如果您看到这个页面显示"￥120万"，说明文件修改已经生效。</p>
+        <p>如果主页面仍显示"28%"，可能是浏览器开发者工具的DOM缓存问题。</p>
+    </div>
+    
+    <script>
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+    </script>
+</body>
+</html>

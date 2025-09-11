@@ -38,6 +38,40 @@
             <div class="health-description">库存健康状况良好</div>
         </div>
 
+        <!-- 压货管理信息区域 -->
+        <div class="info-card">
+            <h3>压货管理</h3>
+            <div class="card-content">
+                <div class="pressure-health-score">
+                    <div class="score-label-new">压货健康分：60</div>
+                    <div class="health-bar">
+                        <div class="health-progress warning" style="width: 60%">
+                            <span class="health-score">60</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pressure-metrics">
+                    <div class="total-amount-card">
+                        <div class="amount-icon">💰</div>
+                        <div class="amount-info">
+                            <div class="amount-title">压货总金额</div>
+                            <div class="amount-number">￥120万</div>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon">⏳</div>
+                        <div class="metric-content">
+                            <div class="metric-label">平均压货周期</div>
+                            <div class="metric-value">35天</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-buttons">
+                <button class="detail-btn" onclick="showPressureCategoryDetail()">查看详情</button>
+            </div>
+        </div>
+
         <!-- 死货信息区域 -->
         <div class="info-card">
             <h3>死货</h3>
@@ -369,6 +403,217 @@
                 <canvas id="trendChart" width="300" height="200"></canvas>
             </div>
             <div class="trend-prediction">未来订单规模预计呈上升趋势</div>
+        </div>
+    </div>
+
+    <!-- 分类压货健康明细页面 -->
+    <div id="pressure-category-detail" class="page">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>分类压货明细</h1>
+        </div>
+        
+        <!-- 标签页切换栏 -->
+        <div class="tab-container">
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="brand" onclick="switchTab('brand')">品牌</button>
+                <button class="tab-btn" data-tab="material-type" onclick="switchTab('material-type')">耗材类型</button>
+                <button class="tab-btn" data-tab="warehouse" onclick="switchTab('warehouse')">仓库</button>
+
+                <button class="tab-btn" data-tab="supplier" onclick="switchTab('supplier')">供应商</button>
+            </div>
+        </div>
+
+        <!-- 图表展示区域 -->
+        <div class="chart-section">
+            <h3 id="chart-title">品牌压货健康对比</h3>
+            <div class="chart-container">
+                <div id="health-chart" class="health-chart">
+                    <!-- 横向柱状图将在这里动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 导出按钮 -->
+        
+    </div>
+
+    <!-- 单耗材压货详情页面 -->
+    <div id="material-pressure-detail" class="page">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1 id="material-detail-title">医用敷料 - 压货详情</h1>
+        </div>
+        
+        <div class="material-overview">
+            <div class="overview-cards">
+                <div class="overview-card">
+                    <h4>类别压货总额</h4>
+                    <div class="card-value danger" id="category-total">¥85万</div>
+                    <div class="card-trend">较上月 +12.5%</div>
+                </div>
+                <div class="overview-card">
+                    <h4>平均压货周期</h4>
+                    <div class="card-value warning" id="category-cycle">42天</div>
+                    <div class="card-trend">较上月 +5天</div>
+                </div>
+                <div class="overview-card">
+                    <h4>涉及产品数</h4>
+                    <div class="card-value" id="product-count">24个</div>
+                    <div class="card-trend">较上月 +3个</div>
+                </div>
+                <div class="overview-card">
+                    <h4>风险等级</h4>
+                    <div class="card-value danger" id="risk-level">高风险</div>
+                    <div class="card-trend">需重点关注</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="material-actions">
+            <button class="action-btn primary">一键转发销售</button>
+            <button class="action-btn secondary">调整采购计划</button>
+            <button class="action-btn secondary">设置预警阈值</button>
+        </div>
+
+        <div class="material-table-section">
+            <div class="section-header">
+                <h3>具体产品压货明细</h3>
+                <div class="filter-controls">
+                    <select class="filter-select">
+                        <option value="all">全部产品</option>
+                        <option value="high">高风险产品</option>
+                        <option value="overdue">超期产品</option>
+                    </select>
+                    <input type="text" class="search-input" placeholder="搜索产品名称...">
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>规格型号</th>
+                            <th>库存数量</th>
+                            <th>压货金额</th>
+                            <th>压货天数</th>
+                            <th>月均消耗</th>
+                            <th>预计清库时间</th>
+                            <th>风险等级</th>
+                        </tr>
+                    </thead>
+                    <tbody id="material-detail-table">
+                        <tr>
+                            <td>一次性医用口罩</td>
+                            <td>50只/盒</td>
+                            <td>2,500盒</td>
+                            <td>¥18.5万</td>
+                            <td>65天</td>
+                            <td>180盒</td>
+                            <td>13.9个月</td>
+                            <td><span class="risk-badge danger">高风险</span></td>
+                        </tr>
+                        <tr>
+                            <td>医用纱布块</td>
+                            <td>10cm×10cm</td>
+                            <td>1,800包</td>
+                            <td>¥12.8万</td>
+                            <td>58天</td>
+                            <td>120包</td>
+                            <td>15个月</td>
+                            <td><span class="risk-badge danger">高风险</span></td>
+                        </tr>
+                        <tr>
+                            <td>医用胶带</td>
+                            <td>2.5cm×5m</td>
+                            <td>3,200卷</td>
+                            <td>¥15.2万</td>
+                            <td>45天</td>
+                            <td>280卷</td>
+                            <td>11.4个月</td>
+                            <td><span class="risk-badge warning">中风险</span></td>
+                        </tr>
+                        <tr>
+                            <td>创可贴</td>
+                            <td>标准型</td>
+                            <td>5,600盒</td>
+                            <td>¥22.4万</td>
+                            <td>42天</td>
+                            <td>450盒</td>
+                            <td>12.4个月</td>
+                            <td><span class="risk-badge warning">中风险</span></td>
+                        </tr>
+                        <tr>
+                            <td>医用棉签</td>
+                            <td>100支/包</td>
+                            <td>1,200包</td>
+                            <td>¥8.6万</td>
+                            <td>38天</td>
+                            <td>95包</td>
+                            <td>12.6个月</td>
+                            <td><span class="risk-badge warning">中风险</span></td>
+                        </tr>
+                        <tr>
+                            <td>医用手套</td>
+                            <td>L码/100只</td>
+                            <td>800盒</td>
+                            <td>¥7.5万</td>
+                            <td>25天</td>
+                            <td>65盒</td>
+                            <td>12.3个月</td>
+                            <td><span class="risk-badge safe">低风险</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="trend-analysis">
+            <h3>压货趋势分析</h3>
+            <div class="trend-chart">
+                <div class="chart-placeholder">
+                    <p>📊 压货金额趋势图</p>
+                    <p>（此处可集成图表库显示近6个月的压货趋势）</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导出按钮 -->
+        <button class="export-btn" onclick="exportExcel()">导出</button>
+    </div>
+
+    <!-- 三级页面：单耗材压货详情 -->
+    <div id="detail-page" class="page" style="display: none;">
+        <!-- 顶部导航 -->
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBackToCategory()">
+                <span class="back-icon">←</span>
+                返回
+            </button>
+            <h1 id="detail-page-title">迈瑞 - 单耗材压货详情</h1>
+        </div>
+
+        <!-- 详情表格 -->
+        <div class="detail-table-container">
+            <table class="detail-table">
+                <thead>
+                    <tr>
+                        <th>产品名称</th>
+                        <th>品牌</th>
+                        <th>耗材类型</th>
+                        <th>仓库</th>
+                        <th>当前库存数量</th>
+                        <th>压货周期</th>
+                        <th>合理压货阈值</th>
+                        <th>压货状态</th>
+                        <th>预计消耗完毕日期</th>
+                    </tr>
+                </thead>
+                <tbody id="detail-table-body">
+                    <!-- 动态生成的表格内容 -->
+                </tbody>
+            </table>
         </div>
     </div>
 
