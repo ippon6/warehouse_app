@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仓库管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 底部导航栏 -->
+    <div class="bottom-nav">
+        <div class="nav-item active" data-page="inventory">
+            <div class="nav-icon">📊</div>
+            <div class="nav-text">库存分析</div>
+        </div>
+        <div class="nav-item" data-page="customer">
+            <div class="nav-icon">👥</div>
+            <div class="nav-text">客户分析</div>
+        </div>
+    </div>
+
+    <!-- 库存分析页面 -->
+    <div id="inventory-page" class="page active">
+        <!-- 顶部导航栏 -->
+        <div class="top-nav">
+            <h1>库存分析</h1>
+        </div>
+
+        <!-- 库存健康展示区域 -->
+        <div class="health-dashboard">
+            <div class="gauge-container">
+                <canvas id="healthGauge" width="200" height="200"></canvas>
+                <div class="gauge-center">
+                    <div class="gauge-value">80/100</div>
+                </div>
+            </div>
+            <div class="health-description">库存健康状况良好</div>
+        </div>
+
+        <!-- 死货信息区域 -->
+        <div class="info-card">
+            <h3>死货</h3>
+            <div class="card-content">
+                <div class="info-text">死货数量：100</div>
+                <div class="info-text">仓库占比：15%</div>
+            </div>
+            <button class="detail-btn" onclick="showDeadStockDetail()">查看详情</button>
+        </div>
+
+        <!-- 快要缺货信息区域 -->
+        <div class="info-card">
+            <h3>快要缺货</h3>
+            <div class="card-content">
+                <div class="info-text">缺货数量：50</div>
+                <div class="info-text">仓库占比：8%</div>
+            </div>
+            <button class="detail-btn" onclick="showLowStockDetail()">查看详情</button>
+        </div>
+    </div>
+
+    <!-- 客户分析页面 -->
+    <div id="customer-page" class="page">
+        <!-- 顶部导航栏 -->
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()" style="display: none;">←</button>
+            <h1>客户分析</h1>
+        </div>
+
+        <!-- 时间选择器区域 -->
+        <div class="time-selector">
+            <select id="timeRange">
+                <option value="month">月度十大客户</option>
+                <option value="quarter">季度十大客户</option>
+                <option value="year">年度十大客户</option>
+            </select>
+        </div>
+
+        <!-- 10大客户展示区域 -->
+        <div class="top-customers">
+            <div class="customer-card" onclick="showCustomerDetail('客户A')">
+                <div class="customer-name">客户A</div>
+                <div class="customer-sales">销量：1000</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户B')">
+                <div class="customer-name">客户B</div>
+                <div class="customer-sales">销量：950</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户C')">
+                <div class="customer-name">客户C</div>
+                <div class="customer-sales">销量：800</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户D')">
+                <div class="customer-name">客户D</div>
+                <div class="customer-sales">销量：750</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户E')">
+                <div class="customer-name">客户E</div>
+                <div class="customer-sales">销量：700</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户F')">
+                <div class="customer-name">客户F</div>
+                <div class="customer-sales">销量：650</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户G')">
+                <div class="customer-name">客户G</div>
+                <div class="customer-sales">销量：600</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户H')">
+                <div class="customer-name">客户H</div>
+                <div class="customer-sales">销量：550</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户I')">
+                <div class="customer-name">客户I</div>
+                <div class="customer-sales">销量：500</div>
+            </div>
+            <div class="customer-card" onclick="showCustomerDetail('客户J')">
+                <div class="customer-name">客户J</div>
+                <div class="customer-sales">销量：450</div>
+            </div>
+        </div>
+
+        <!-- 查看更多客户按钮 -->
+        <button class="more-customers-btn" onclick="showCustomerList()">查看更多客户</button>
+    </div>
+
+    <!-- 死货详情页面 -->
+    <div id="dead-stock-detail" class="page">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>死货详情</h1>
+        </div>
+
+        <!-- 前十大死货表格区域 -->
+        <div class="detail-table">
+            <h3>
+                    <span class="title-icon">📊</span>
+                    <span class="title-text">前十大死货</span>
+                </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>产品名称</th>
+                        <th>型号</th>
+                        <th>数量</th>
+                        <th>存放仓库</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>产品1</td>
+                        <td>A001</td>
+                        <td>20</td>
+                        <td>仓库1</td>
+                    </tr>
+                    <tr>
+                        <td>产品2</td>
+                        <td>B002</td>
+                        <td>15</td>
+                        <td>仓库2</td>
+                    </tr>
+                    <tr>
+                        <td>产品3</td>
+                        <td>C003</td>
+                        <td>12</td>
+                        <td>仓库1</td>
+                    </tr>
+                    <tr>
+                        <td>产品4</td>
+                        <td>D004</td>
+                        <td>10</td>
+                        <td>仓库3</td>
+                    </tr>
+                    <tr>
+                        <td>产品5</td>
+                        <td>E005</td>
+                        <td>8</td>
+                        <td>仓库2</td>
+                    </tr>
+                    <tr>
+                        <td>产品6</td>
+                        <td>F006</td>
+                        <td>7</td>
+                        <td>仓库1</td>
+                    </tr>
+                    <tr>
+                        <td>产品7</td>
+                        <td>G007</td>
+                        <td>6</td>
+                        <td>仓库3</td>
+                    </tr>
+                    <tr>
+                        <td>产品8</td>
+                        <td>H008</td>
+                        <td>5</td>
+                        <td>仓库2</td>
+                    </tr>
+                    <tr>
+                        <td>产品9</td>
+                        <td>I009</td>
+                        <td>4</td>
+                        <td>仓库1</td>
+                    </tr>
+                    <tr>
+                        <td>产品10</td>
+                        <td>J010</td>
+                        <td>3</td>
+                        <td>仓库3</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 一键转发按钮 -->
+        <button class="export-btn" onclick="exportExcel()">一键转发</button>
+    </div>
+
+    <!-- 快要缺货详情页面 -->
+    <div id="low-stock-detail" class="page">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>快要缺货详情</h1>
+        </div>
+
+        <!-- 详细汇总信息区域 -->
+        <div class="detail-table">
+            <h3>
+                <span class="title-icon">⚠️</span>
+                <span class="title-text">快要缺货详情</span>
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>产品名称</th>
+                        <th>型号</th>
+                        <th>当前库存</th>
+                        <th>预计耗尽日期</th>
+                        <th>建议补货量</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>产品X</td>
+                        <td>X001</td>
+                        <td>5</td>
+                        <td>2024-12-15</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>产品Y</td>
+                        <td>Y002</td>
+                        <td>3</td>
+                        <td>2024-12-10</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>产品Z</td>
+                        <td>Z003</td>
+                        <td>2</td>
+                        <td>2024-12-08</td>
+                        <td>6</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 一键转发按钮 -->
+        <button class="export-btn" onclick="exportExcel()">一键转发</button>
+    </div>
+
+    <!-- 客户列表页面 -->
+    <div id="customer-list" class="page">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>客户列表</h1>
+        </div>
+
+        <!-- 搜索区域 -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="customerSearch" placeholder="搜索客户...">
+        </div>
+
+        <!-- 客户列表区域 -->
+        <div class="customer-list">
+            <div class="customer-item" onclick="showCustomerDetail('客户A')">客户A</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户B')">客户B</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户C')">客户C</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户D')">客户D</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户E')">客户E</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户F')">客户F</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户G')">客户G</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户H')">客户H</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户I')">客户I</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户J')">客户J</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户X')">客户X</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Y')">客户Y</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Z')">客户Z</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Alpha')">客户Alpha</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Beta')">客户Beta</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Gamma')">客户Gamma</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Delta')">客户Delta</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Epsilon')">客户Epsilon</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Zeta')">客户Zeta</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Eta')">客户Eta</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Theta')">客户Theta</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Iota')">客户Iota</div>
+            <div class="customer-item" onclick="showCustomerDetail('客户Kappa')">客户Kappa</div>
+        </div>
+    </div>
+
+    <!-- 客户详情页面 -->
+    <div id="customer-detail" class="page">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1 id="customerName">客户详情</h1>
+        </div>
+
+        <!-- 常购品种区域 -->
+        <div class="detail-table">
+            <h3>
+                <span class="title-icon">🛒</span>
+                <span class="title-text">常购品种</span>
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>产品型号</th>
+                        <th>月度采购数量</th>
+                        <th>季度采购数量</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>产品型号A001</td>
+                        <td>150件</td>
+                        <td>450件</td>
+                    </tr>
+                    <tr>
+                        <td>产品型号B002</td>
+                        <td>200件</td>
+                        <td>600件</td>
+                    </tr>
+                    <tr>
+                        <td>产品型号C003</td>
+                        <td>100件</td>
+                        <td>300件</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 采购周期预测区域 -->
+        <div class="detail-section">
+            <h3>
+                <span class="title-icon">📅</span>
+                <span class="title-text">采购周期预测</span>
+            </h3>
+            <div class="prediction-text">预计下次采购时间：2024-12-01</div>
+        </div>
+
+        <!-- 需求量趋势区域 -->
+        <div class="detail-section">
+            <h3>
+                <span class="title-icon">📈</span>
+                <span class="title-text">需求量趋势</span>
+            </h3>
+            <div class="chart-container">
+                <canvas id="trendChart" width="300" height="200"></canvas>
+            </div>
+            <div class="trend-prediction">未来订单规模预计呈上升趋势</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
