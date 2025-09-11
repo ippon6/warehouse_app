@@ -1439,3 +1439,49 @@ body {
     color: #999;
     margin-top: 2px;
 }
+
+/* 移动端响应式样式 */
+@media (max-width: 768px) {
+    .chart-item {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .brand-label {
+        min-width: auto;
+        margin-right: 0;
+        margin-bottom: 8px;
+        font-size: 16px;
+        text-align: center;
+    }
+    
+    .health-bar {
+        margin-right: 0;
+        margin-bottom: 8px;
+        height: 25px;
+    }
+    
+    .health-score {
+        font-size: 11px;
+        right: 8px;
+    }
+    
+    .chart-data {
+        min-width: auto;
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .chart-data .main-value {
+        font-size: 16px;
+    }
+    
+    .chart-data .sub-value {
+        font-size: 12px;
+        margin-top: 0;
+    }
+}
